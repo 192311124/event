@@ -4,6 +4,11 @@ const multer = require('multer');
 const dotenv = require('dotenv');
 const { GoogleGenAI } = require('@google/generative-ai');
 
+const { initializeApp, cert, getApps } = require('firebase-admin/app');
+const { getFirestore } = require('firebase-admin/firestore');
+const path = require('path');
+const fs = require('fs');
+
 dotenv.config();
 
 const app = express();
@@ -12,6 +17,31 @@ const port = process.env.PORT || 5000;
 // Configure CORS and JSON parsing
 app.use(cors());
 app.use(express.json());
+
+// Initialize Firebase Admin SDK
+let firebaseDb = null;
+let firebaseConnected = false;
+let firebaseProjectId = null;
+
+try {
+  const serviceAccountPath = path.join(__dirname, 'serviceAccountKey.json');
+  if (fs.existsSync(serviceAccountPath)) {
+    const serviceAccount = require(serviceAccountPath);
+    if (!getApps().length) {
+      initializeApp({
+        credential: cert(serviceAccount)
+      });
+    }
+    firebaseDb = getFirestore();
+    firebaseConnected = true;
+    firebaseProjectId = serviceAccount.project_id;
+    console.log(`[Firebase Admin SDK] Successfully connected to project: ${firebaseProjectId}`);
+  }
+} catch (err) {
+  console.warn('[Firebase Admin SDK] Warning: Firebase initialization error:', err.message);
+}
+
+
 
 // Set up Multer for handling file uploads (in memory)
 const upload = multer({
@@ -266,10 +296,59 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
+// Firebase status check endpoint
+app.get('/api/firebase-status', (req, res) => {
+  res.json({
+    connected: firebaseConnected,
+    projectId: firebaseProjectId || process.env.FIREBASE_PROJECT_ID || 'rental-app-7192c',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// GET /api/items - Retrieve all rental items
+app.get('/api/items', async (req, res) => {
+  try {
+    if (firebaseDb) {
+      const snapshot = await firebaseDb.collection('items').get();
+      if (!snapshot.empty) {
+        const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        return res.json({ items, source: 'firestore' });
+      }
+    }
+    return res.json({ items: RENTAL_ITEMS, source: 'local' });
+  } catch (err) {
+    return res.json({ items: RENTAL_ITEMS, source: 'local', error: err.message });
+  }
+});
+
+// POST /api/bookings - Save booking record
+app.post('/api/bookings', async (req, res) => {
+  try {
+    const booking = req.body;
+    booking.createdAt = new Date().toISOString();
+    booking.status = 'Confirmed';
+
+    if (firebaseDb) {
+      const docRef = await firebaseDb.collection('bookings').add(booking);
+      return res.json({ success: true, bookingId: docRef.id, message: 'Booking successfully saved to Firebase Firestore!' });
+    }
+
+    return res.json({ success: true, bookingId: 'MOCK_' + Date.now(), message: 'Booking confirmed (local backend).' });
+  } catch (err) {
+    console.error('Error saving booking:', err);
+    return res.status(500).json({ error: 'Failed to create booking: ' + err.message });
+  }
+});
+
 // Root check endpoint
 app.get('/', (req, res) => {
-  res.json({ message: 'VibeCraft Rentals AI server is online and running!' });
+  res.json({
+    message: 'VibeCraft Rentals Backend API is online!',
+    firebaseConnected,
+    projectId: firebaseProjectId || 'rental-app-7192c'
+  });
 });
+
 
 app.listen(port, () => {
   console.log(`Backend server running on http://localhost:${port}`);

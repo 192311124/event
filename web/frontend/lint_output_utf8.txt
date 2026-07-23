@@ -1,0 +1,260 @@
+﻿
+> frontend@0.0.0 lint
+> oxlint
+
+
+  x Unexpected token
+     ,-[src/services/authService.js:113:6]
+ 112 |       return { ...userCredential.user, username };
+ 113 |     },
+     :      ^
+ 114 |   // Send password reset email
+     `----
+
+  ! eslint(no-unused-vars): Parameter 'isSplashPassed' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/pages/Onboarding.jsx:3:50]
+ 2 | 
+ 3 | export default function Onboarding({ onNavigate, isSplashPassed, setSplashPassed }) {
+   :                                                  ^^^^^^^|^^^^^^
+   :                                                         `-- 'isSplashPassed' is declared here
+ 4 |   const [currentStep, setCurrentStep] = useState(1); // 1: Splash, 2: Walkthrough Info, 3: Sign In / Sign Up Hub
+   `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Parameter 'setSplashPassed' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/pages/Onboarding.jsx:3:66]
+ 2 | 
+ 3 | export default function Onboarding({ onNavigate, isSplashPassed, setSplashPassed }) {
+   :                                                                  ^^^^^^^|^^^^^^^
+   :                                                                         `-- 'setSplashPassed' is declared here
+ 4 |   const [currentStep, setCurrentStep] = useState(1); // 1: Splash, 2: Walkthrough Info, 3: Sign In / Sign Up Hub
+   `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Catch parameter 'err' is caught but never used.
+    ,-[src/pages/AIRecommend.jsx:62:14]
+ 61 |       addToast('Venue analyzed successfully!', 'success');
+ 62 |     } catch (err) {
+    :              ^|^
+    :               `-- 'err' is declared here
+ 63 |       console.warn("Backend server not responding. Executing local heuristic AI analysis fallback.");
+    `----
+  help: Consider handling this error.
+
+  ! react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchAddresses'
+    ,-[src/pages/Checkout.jsx:38:6]
+ 36 |   useEffect(() => {
+ 37 |     fetchAddresses();
+    :     ^^^^^^^|^^^^^^
+    :            `-- useEffect uses `fetchAddresses` here
+ 38 |   }, [userId]);
+    :      ^^^^^^^^
+ 39 | 
+    `----
+  help: Either include it or remove the dependency array.
+
+  ! eslint(no-unused-vars): Parameter 'onNavigate' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/pages/Auth.jsx:4:32]
+ 3 | 
+ 4 | export default function Auth({ onNavigate, initialMode, onAuthSuccess, addToast }) {
+   :                                ^^^^^|^^^^
+   :                                     `-- 'onNavigate' is declared here
+ 5 |   const [mode, setMode] = useState(initialMode || 'signin'); // 'signin', 'signup', 'forgot'
+   `----
+  help: Consider removing this parameter.
+
+  ! react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+     ,-[src/App.jsx:408:10]
+ 407 | };
+ 408 | export { dbService };
+     :          ^^^^^^^^^
+     `----
+
+  ! eslint(no-unused-vars): Parameter 'addToast' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/pages/Home.jsx:4:66]
+ 3 | 
+ 4 | export default function Home({ currentLoc, onNavigate, onSearch, addToast }) {
+   :                                                                  ^^^^|^^^
+   :                                                                      `-- 'addToast' is declared here
+ 5 |   const [searchVal, setSearchVal] = useState('');
+   `----
+  help: Consider removing this parameter.
+
+  ! react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchBookings'
+    ,-[src/pages/Bookings.jsx:26:6]
+ 24 |   useEffect(() => {
+ 25 |     fetchBookings();
+    :     ^^^^^^|^^^^^^
+    :           `-- useEffect uses `fetchBookings` here
+ 26 |   }, [userId]);
+    :      ^^^^^^^^
+ 27 | 
+    `----
+  help: Either include it or remove the dependency array.
+
+  ! eslint(no-unused-vars): Variable 'deliverySetupFee' is declared but never used. Unused variables should start with a '_'.
+    ,-[src/pages/Cart.jsx:52:9]
+ 51 |   const securityDeposit = baseRentalTotal > 0 ? 2000 : 0; // Refundable security deposit
+ 52 |   const deliverySetupFee = 0; // FREE installation
+    :         ^^^^^^^^|^^^^^^^
+    :                 `-- 'deliverySetupFee' is declared here
+ 53 |   const finalTotal = baseRentalTotal + gstTax + securityDeposit;
+    `----
+  help: Consider removing this declaration.
+
+  ! react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchCart'
+    ,-[src/pages/Cart.jsx:24:6]
+ 22 |   useEffect(() => {
+ 23 |     fetchCart();
+    :     ^^^^|^^^^
+    :         `-- useEffect uses `fetchCart` here
+ 24 |   }, [userId]);
+    :      ^^^^^^^^
+ 25 | 
+    `----
+  help: Either include it or remove the dependency array.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/pages/ItemDetails.jsx:19:35]
+ 18 |   // Cart Booking Parameters
+ 19 |   const [quantity, setQuantity] = useState(1);
+    :                                   ^^^^^|^^^^^
+    :                                        `-- This Hook call is not reachable on every render path.
+ 20 |   const [rentalDate, setRentalDate] = useState('');
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/pages/ItemDetails.jsx:20:39]
+ 19 |   const [quantity, setQuantity] = useState(1);
+ 20 |   const [rentalDate, setRentalDate] = useState('');
+    :                                       ^^^^^^|^^^^^
+    :                                             `-- This Hook call is not reachable on every render path.
+ 21 |   const [rentalTime, setRentalTime] = useState('10:00 AM');
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/pages/ItemDetails.jsx:21:39]
+ 20 |   const [rentalDate, setRentalDate] = useState('');
+ 21 |   const [rentalTime, setRentalTime] = useState('10:00 AM');
+    :                                       ^^^^^^^^^^|^^^^^^^^^
+    :                                                 `-- This Hook call is not reachable on every render path.
+ 22 |   const [submitting, setSubmitting] = useState(false);
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/pages/ItemDetails.jsx:22:39]
+ 21 |   const [rentalTime, setRentalTime] = useState('10:00 AM');
+ 22 |   const [submitting, setSubmitting] = useState(false);
+    :                                       ^^^^^^^|^^^^^^^
+    :                                              `-- This Hook call is not reachable on every render path.
+ 23 |   const [newReviewUser, setNewReviewUser] = useState('');
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/pages/ItemDetails.jsx:23:45]
+ 22 |   const [submitting, setSubmitting] = useState(false);
+ 23 |   const [newReviewUser, setNewReviewUser] = useState('');
+    :                                             ^^^^^^|^^^^^
+    :                                                   `-- This Hook call is not reachable on every render path.
+ 24 |   const [newReviewRating, setNewReviewRating] = useState(5);
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/pages/ItemDetails.jsx:24:49]
+ 23 |   const [newReviewUser, setNewReviewUser] = useState('');
+ 24 |   const [newReviewRating, setNewReviewRating] = useState(5);
+    :                                                 ^^^^^|^^^^^
+    :                                                      `-- This Hook call is not reachable on every render path.
+ 25 |   const [newReviewComment, setNewReviewComment] = useState('');
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/pages/ItemDetails.jsx:25:51]
+ 24 |   const [newReviewRating, setNewReviewRating] = useState(5);
+ 25 |   const [newReviewComment, setNewReviewComment] = useState('');
+    :                                                   ^^^^^^|^^^^^
+    :                                                         `-- This Hook call is not reachable on every render path.
+ 26 |   const [localReviews, setLocalReviews] = useState(item.reviews || []);
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  x react-hooks(rules-of-hooks): React Hook "useState" is called conditionally. React Hooks must be called in the exact same order in every component render.
+    ,-[src/pages/ItemDetails.jsx:26:43]
+ 25 |   const [newReviewComment, setNewReviewComment] = useState('');
+ 26 |   const [localReviews, setLocalReviews] = useState(item.reviews || []);
+    :                                           ^^^^^^^^^^^^^^|^^^^^^^^^^^^^
+    :                                                         `-- This Hook call is not reachable on every render path.
+ 27 | 
+    `----
+  help: Move the Hook call before the condition, or call it unconditionally and branch inside the Hook/effect instead.
+
+  ! eslint(no-unused-vars): Variable 'loading' is declared but never used. Unused variables should start with a '_'.
+    ,-[src/pages/Profile.jsx:16:10]
+ 15 |   const [notifications, setNotifications] = useState([]);
+ 16 |   const [loading, setLoading] = useState(true);
+    :          ^^^|^^^
+    :             `-- 'loading' is declared here
+ 17 | 
+    `----
+  help: Consider removing this declaration.
+
+  ! react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchProfileInfo'
+    ,-[src/pages/Profile.jsx:47:6]
+ 45 |   useEffect(() => {
+ 46 |     fetchProfileInfo();
+    :     ^^^^^^^^|^^^^^^^
+    :             `-- useEffect uses `fetchProfileInfo` here
+ 47 |   }, [userId]);
+    :      ^^^^^^^^
+ 48 | 
+    `----
+  help: Either include it or remove the dependency array.
+
+  ! eslint(no-unused-vars): Parameter 'addToast' is declared but never used. Unused parameters should start with a '_'.
+    ,-[src/pages/HelpCenter.jsx:34:38]
+ 33 | 
+ 34 | export default function HelpCenter({ addToast }) {
+    :                                      ^^^^|^^^
+    :                                          `-- 'addToast' is declared here
+ 35 |   const [activeTab, setActiveTab] = useState('chat'); // 'chat', 'faqs'
+    `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Catch parameter 'err' is caught but never used.
+    ,-[src/pages/HelpCenter.jsx:77:14]
+ 76 |       setChatMessages(prev => [...prev, { sender: 'bot', text: data.reply }]);
+ 77 |     } catch (err) {
+    :              ^|^
+    :               `-- 'err' is declared here
+ 78 |       console.warn("Backend chatbot server offline. Launching local rule-based helper.");
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Parameter 'addToast' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/pages/Wishlist.jsx:4:76]
+ 3 | 
+ 4 | export default function Wishlist({ wishlist, onToggleWishlist, onNavigate, addToast }) {
+   :                                                                            ^^^^|^^^
+   :                                                                                `-- 'addToast' is declared here
+ 5 |   // Filter catalog items that match the user's wishlist IDs
+   `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Identifier 'orderBy' is imported but never used.
+    ,-[src/services/dbService.js:12:3]
+ 11 |   deleteDoc,
+ 12 |   orderBy
+    :   ^^^|^^^
+    :      `-- 'orderBy' is imported here
+ 13 | } from 'firebase/firestore';
+    `----
+  help: Consider removing this import.
+
+Found 16 warnings and 9 errors.
+Finished in 32ms on 20 files with 91 rules using 16 threads.
