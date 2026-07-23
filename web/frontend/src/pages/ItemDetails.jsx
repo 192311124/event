@@ -87,8 +87,8 @@ export default function ItemDetails({ itemId, userId, onNavigate, wishlist, onTo
     <div style={styles.container} className="animate-fade-in">
       {/* Back navigation */}
       <div style={styles.header}>
-        <button className="btn btn-secondary" onClick={() => onNavigate('items')}>
-          ❮ Back to Catalog
+        <button className="btn btn-secondary" onClick={() => onNavigate('back')}>
+          ❮ Back
         </button>
         <button 
           style={{

@@ -77,8 +77,38 @@ export default function App() {
     }
   };
 
+  const [navigationHistory, setNavigationHistory] = useState([]);
+
   // Navigation router helper
-  const navigateTo = (page, params = {}) => {
+  const navigateTo = (page, params = {}, addToHistory = true) => {
+    if (page === 'back') {
+      if (navigationHistory.length > 0) {
+        const prev = navigationHistory[navigationHistory.length - 1];
+        setNavigationHistory(prevList => prevList.slice(0, -1));
+        setCurrentPage(prev.page);
+        setPageParams(prev.params);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        setCurrentPage('home');
+        setPageParams({});
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    if (addToHistory) {
+      if (['onboarding', 'auth', 'location'].includes(currentPage) && page === 'home') {
+        setNavigationHistory([]);
+      } else {
+        setNavigationHistory(prev => {
+          if (prev.length > 0 && prev[prev.length - 1].page === currentPage) {
+            return prev;
+          }
+          return [...prev, { page: currentPage, params: pageParams }];
+        });
+      }
+    }
+
     setCurrentPage(page);
     setPageParams(params);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -191,7 +221,7 @@ export default function App() {
           <CategoriesCatalog 
             activeCatId={pageParams.catId}
             onNavigate={navigateTo}
-            onBack={() => navigateTo('categories')}
+            onBack={() => navigateTo('back')}
           />
         )}
         {currentPage === 'items' && (
